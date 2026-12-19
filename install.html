@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070f14"><title>把晚自习后装到 iPhone</title>
+<link rel="icon" href="./icon.png"><link rel="apple-touch-icon" href="./icon.png">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#070f14;color:#e8ede6;font:16px/1.68 "PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 80% 3%,#25414e8c,transparent 49%),linear-gradient(110deg,#070f14,#0a131a);min-height:100vh;padding:max(22px,env(safe-area-inset-top)) max(23px,env(safe-area-inset-right)) max(35px,env(safe-area-inset-bottom)) max(23px,env(safe-area-inset-left))}
+main{max-width:525px;margin:0 auto}a{color:#b9d6db;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;gap:8px}svg{fill:none;stroke:currentColor;stroke-width:1.7;width:21px;height:21px;stroke-linecap:round;stroke-linejoin:round}
+header{margin:4vh 0 24px;display:flex;align-items:center;gap:21px}img{border-radius:23%;width:84px;height:84px;box-shadow:0 5px 18px #0007}
+h1{font:500 33px/1.4 "Kaiti SC","Songti SC",KaiTi,serif;letter-spacing:3px;margin:0 0 4px}
+small{color:#8eb2bd;letter-spacing:2px;font-size:12px}
+p{margin:10px 0;color:#b8caca}strong{color:#f2eee2;font-weight:500}
+#download{display:flex;justify-content:space-between;font-size:17px;letter-spacing:1px;background:#e6e8dc;border-left:4px solid #d14a44;padding:14px 20px;margin-top:24px;clip-path:polygon(0 0,100% 0,100% 83%,97% 100%,0 100%);font-weight:600;color:#0b1619}
+ol{padding:0;list-style:none;margin:24px 0 26px}li{display:flex;margin:13px 0;gap:15px}li b{font:15px/1.8 monospace;color:#9ec0be}
+footer{border-top:1px solid #9bbdca3a;padding-top:12px;font-size:13px;color:#8fabad}footer a{min-height:34px}
+.url{font:13px/1.5 monospace;overflow-wrap:anywhere;color:#9bbcc4}
+#detected{font-size:13px;color:#edc691;overflow-wrap:anywhere}
+@media(max-height:480px){header{margin-top:3px}img{width:64px;height:64px}}
+</style></head>
+<body><main>
+<a href="./"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>回到游戏</a>
+<header><img src="./icon.png" alt="游戏图标"><div><h1>晚自习后</h1><small>iPhone　/　主屏幕版</small></div></header>
+<p>用 Safari 打开本页。安装后，轻点主屏幕上的图标就能全屏游玩。</p>
+<a id="download" href="./AfterStudy.mobileconfig">下载 iOS 描述文件<svg viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a>
+<p id="detected"></p>
+<ol>
+<li><b>01</b><span>轻点上方按钮，选择「允许」。</span></li>
+<li><b>02</b><span>在 8 分钟内打开「设置」，轻点「已下载描述文件」。</span></li>
+<li><b>03</b><span>核对只有一个<strong>网页剪辑</strong>，地址与下方一致后，轻点「安装」。</span></li>
+</ol>
+<footer>
+<strong>描述文件未签名，可移除。</strong> 它只添加游戏图标，不包含证书、VPN、设备管理或权限请求。
+<p class="url" id="address">https://aftree-sp.github.io/wydesygame/</p>
+<p>如果 Safari 只保存了文件，也可以回到游戏，轻点「分享」并选择「添加到主屏幕」。首次启动请保持联网，等待教室载入。</p>
+<a href="https://support.apple.com/zh-cn/102400" rel="noopener noreferrer">Apple 安装说明 ↗</a></footer>
+</main>
+<script>
+const now=new URL('./',location.href),expected=new URL('https://aftree-sp.github.io/wydesygame/');
+const msg=document.getElementById('detected'),link=document.getElementById('download');
+if(now.href!==expected.href&&location.protocol==='https:'){
+ // 迁移仓库时，始终用当前页面地址生成独立副本。固定发布地址使用同源静态文件。
+ fetch('./AfterStudy.mobileconfig').then(r=>{if(!r.ok)throw Error();return r.text()}).then(t=>{
+ const page=now.href.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ const xml=t.replace('<string>'+expected.href+'</string>','<string>'+page+'</string>');
+ document.getElementById('address').textContent=now.href;
+ link.href=URL.createObjectURL(new Blob([xml],{type:'application/x-apple-aspen-config'}));
+ link.download='AfterStudy.mobileconfig'
+ }).catch(()=>msg.textContent='当前网址与预设地址不同，请返回游戏使用 Safari 的「添加到主屏幕」。')
+}else if(now.href!==expected.href)msg.textContent='本地预览。此描述文件将打开下方的 GitHub Pages 地址。';
+if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
